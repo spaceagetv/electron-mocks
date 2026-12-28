@@ -27,6 +27,14 @@ describe('MockApp', () => {
     expect(app.relaunch.calledOnce).to.be.true
   })
 
+  it('should spy on the app shim server methods', () => {
+    app.startAppShimServer({ name: 'shims' })
+    app.stopAppShimServer()
+    expect(app.startAppShimServer.calledOnceWithExactly({ name: 'shims' })).to
+      .be.true
+    expect(app.stopAppShimServer.calledOnce).to.be.true
+  })
+
   it('should spy on isReady method', () => {
     const result = app.isReady()
     expect(app.isReady.calledOnce).to.be.true

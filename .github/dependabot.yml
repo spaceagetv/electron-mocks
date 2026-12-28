@@ -2,6 +2,9 @@
 # for security fixes. Majors stay as individual PRs for review.
 # Patch/minor PRs auto-merge once CI passes
 # (.github/workflows/dependabot-automerge.yml).
+# Electron is on its own, majors included, and auto-merges too: every mock
+# `implements` its Electron type, so the build fails when a new release adds a
+# member we do not mock. Alone, that failure does not block other updates.
 # Managed from jjeff/repo-upkeep.
 version: 2
 updates:
@@ -10,11 +13,14 @@ updates:
     schedule:
       interval: "weekly"
     groups:
+      electron:
+        patterns: ["electron"]
       minor-and-patch:
         update-types: ["minor", "patch"]
       security:
         applies-to: security-updates
         patterns: ["*"]
+        exclude-patterns: ["electron"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
