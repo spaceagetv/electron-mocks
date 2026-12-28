@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/spaceagetv/electron-mocks/compare/v1.9.0...v1.10.0) (2026-12-28)
+
+
+### Features
+
+* support Electron 45 and take new Electron releases automatically ([#37](https://github.com/spaceagetv/electron-mocks/issues/37)) ([484e7fa](https://github.com/spaceagetv/electron-mocks/commit/484e7fa3b8939643536026beb130fc42a1e8e30f))
+
 # [1.9.0](https://github.com/spaceagetv/electron-mocks/compare/v1.8.2...v1.9.0) (2026-11-16)
 
 
