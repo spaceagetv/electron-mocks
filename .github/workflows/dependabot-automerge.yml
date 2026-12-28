@@ -27,10 +27,11 @@ jobs:
       # Grouped PRs: decide by group name. fetch-metadata reports update-type
       # as null for security groups and has misreported minor/patch groups as
       # major; the group itself is defined in dependabot.yml. Security groups
-      # merge even with a major inside: CI is the gate.
+      # merge even with a major inside: CI is the gate. So does "electron", in
+      # repos that define that group.
       # Single-package PRs: patch and minor only.
       - if: >-
-          contains(fromJSON('["minor-and-patch","npm-minor-patch","security","npm-security"]'), steps.meta.outputs.dependency-group)
+          contains(fromJSON('["minor-and-patch","npm-minor-patch","security","npm-security","electron"]'), steps.meta.outputs.dependency-group)
           || (steps.meta.outputs.dependency-group == ''
               && contains(fromJSON('["version-update:semver-patch","version-update:semver-minor"]'), steps.meta.outputs.update-type))
         env:
